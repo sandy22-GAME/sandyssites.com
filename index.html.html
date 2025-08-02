@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Santhosh | Personal Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .video-bg video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      filter: blur(4px) brightness(60%);
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      padding: 50px;
+      background: rgba(0, 0, 0, 0.5);
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #00ffaa;
+    }
+
+    p, h2 {
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .skill {
+      background: #222;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: #00ffaa;
+      text-decoration: none;
+    }
+
+    .sound-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      background: #00ffaa;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .note {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #aaa;
+      z-index: 5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="video-bg">
+    <video id="bgVideo" autoplay muted loop playsinline>
+      <source src="background_video.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <button class="sound-btn" onclick="unmuteVideo()">🔊 Play Sound</button>
+  <div class="note">Tap the button to enable audio (required by mobile browsers)</div>
+
+  <div class="content">
+    <h1>Santhosh (Sandy)</h1>
+    <p>Computer Engineer | Game Developer in Progress | Code Editor | Hacker | Web Dev</p>
+
+    <h2>About Me</h2>
+    <p>Hi, I'm Santhosh. I love gaming and building cool things with code. My hobby is playing games, and my dream is to become a game developer.</p>
+
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">Python</div>
+      <div class="skill">Java</div>
+      <div class="skill">SQL</div>
+      <div class="skill">Website Development</div>
+      <div class="skill">Game Coding</div>
+      <div class="skill">Editing</div>
+      <div class="skill">Hacking</div>
+    </div>
+
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:snady220107@gmail.com">snady220107@gmail.com</a></p>
+    <p>Instagram: <a href="https://instagram.com/_._sandyzx_._" target="_blank">@_._sandyzx_._</a></p>
+  </div>
+
+  <script>
+    function unmuteVideo() {
+      const video = document.getElementById("bgVideo");
+      if (video) {
+        video.muted = false;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => console.log("Video playing with sound"))
+            .catch(error => console.warn("Video play failed:", error));
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
